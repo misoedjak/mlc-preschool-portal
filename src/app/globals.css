@@ -1,0 +1,146 @@
+/* hallmark · mlc-preschool · genre: playful · minimalist editorial inspired by magantakreasi & citraanakbangsa */
+/* critique: calm 70%+ white/buttercream canvas, flat borderless photography, full-color MLC logo, gentle CSS paper-cutout daisy motion */
+@import "tailwindcss";
+
+:root {
+  /* Authentic MLC Preschool / Marbel Learning Center Palette */
+  --mlc-cream: #fbf7ee;
+  --mlc-butter: #f6ead2;
+  --mlc-paper: #ffffff;
+  --mlc-espresso: #2f231a;
+  --mlc-ink-soft: #6a5a4e;
+  --mlc-border: #ece3d3;
+
+  /* Brand Signals from @mlc.preschool & Booklet */
+  --mlc-coral: #d95b7a;
+  --mlc-coral-hover: #c04866;
+  --mlc-coral-soft: #fae5ea;
+  --mlc-olive: #6f8a16;
+  --mlc-olive-soft: #eef3dc;
+  --mlc-caramel: #c6812f;
+  --mlc-caramel-soft: #fbf0df;
+
+  /* Status Tokens */
+  --mlc-ok: #5c7a14;
+  --mlc-ok-bg: #edf4db;
+  --mlc-warn: #b86f16;
+  --mlc-warn-bg: #fef3dc;
+  --mlc-alert: #c53d5c;
+  --mlc-alert-bg: #fde7ec;
+
+  /* Typography */
+  --font-display-stack: var(--font-outfit), system-ui, sans-serif;
+  --font-body-stack: var(--font-jakarta), system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-cream: var(--mlc-cream);
+  --color-butter: var(--mlc-butter);
+  --color-paper: var(--mlc-paper);
+  --color-espresso: var(--mlc-espresso);
+  --color-ink-soft: var(--mlc-ink-soft);
+  --color-border-warm: var(--mlc-border);
+  --color-coral: var(--mlc-coral);
+  --color-coral-hover: var(--mlc-coral-hover);
+  --color-coral-soft: var(--mlc-coral-soft);
+  --color-olive: var(--mlc-olive);
+  --color-olive-soft: var(--mlc-olive-soft);
+  --color-caramel: var(--mlc-caramel);
+  --color-caramel-soft: var(--mlc-caramel-soft);
+  --color-ok: var(--mlc-ok);
+  --color-ok-bg: var(--mlc-ok-bg);
+  --color-warn: var(--mlc-warn);
+  --color-warn-bg: var(--mlc-warn-bg);
+  --color-alert: var(--mlc-alert);
+  --color-alert-bg: var(--mlc-alert-bg);
+  --font-sans: var(--font-body-stack);
+  --font-display: var(--font-display-stack);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--mlc-paper);
+  color: var(--mlc-espresso);
+  font-family: var(--font-body-stack);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display-stack);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mlc-coral);
+  outline-offset: 2px;
+}
+
+/* Subtle warm graph-paper backdrop (inspired by magantakreasi & citraanakbangsa) */
+.bg-mlc-grid {
+  background-color: var(--mlc-cream);
+  background-image: linear-gradient(to right, rgba(47, 35, 26, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 35, 26, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Gentle transform-only animations for MLC paper-cutout daisies & doodle stars */
+@keyframes mlc-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+
+@keyframes mlc-float-reverse {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(-5deg);
+  }
+}
+
+@keyframes mlc-twinkle {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(8deg);
+  }
+}
+
+.animate-mlc-float {
+  animation: mlc-float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-mlc-float-alt {
+  animation: mlc-float-reverse 6.5s ease-in-out infinite;
+}
+
+.animate-mlc-twinkle {
+  animation: mlc-twinkle 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
