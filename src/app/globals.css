@@ -19,6 +19,7 @@
   --mlc-olive-soft: #eef3dc;
   --mlc-caramel: #c6812f;
   --mlc-caramel-soft: #fbf0df;
+  --mlc-sky: #4e8fb9;
 
   /* Status Tokens */
   --mlc-ok: #5c7a14;
@@ -47,6 +48,7 @@
   --color-olive-soft: var(--mlc-olive-soft);
   --color-caramel: var(--mlc-caramel);
   --color-caramel-soft: var(--mlc-caramel-soft);
+  --color-sky-mlc: var(--mlc-sky);
   --color-ok: var(--mlc-ok);
   --color-ok-bg: var(--mlc-ok-bg);
   --color-warn: var(--mlc-warn);

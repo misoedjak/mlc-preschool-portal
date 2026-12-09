@@ -192,9 +192,9 @@ export default function HomePage() {
                     tag: t("Member MLC", "MLC Member"),
                   },
                   {
-                    card: "bg-paper text-espresso border-2 border-coral/30",
-                    badge: "bg-coral-soft text-coral",
-                    sub: "text-ink-soft",
+                    card: "bg-sky-mlc text-paper",
+                    badge: "bg-paper/20 text-paper",
+                    sub: "text-paper/90",
                     tag: t("Ajak Teman", "Invite a Friend"),
                   },
                 ][idx % 4];
