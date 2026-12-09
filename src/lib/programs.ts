@@ -23,6 +23,9 @@ export interface ProgramItem {
   sppFeeEn: string;
   developmentFee?: string;
   accent: "olive" | "caramel" | "coral";
+  coverImage: string;
+  bookletPage: number;
+  ageTags: string[];
 }
 
 export const MLC_OFFICIAL_LINKS = {
@@ -77,6 +80,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp750.000 / bln",
     sppFeeEn: "Rp750,000 / mo",
     accent: "coral",
+    coverImage: "/images/mlc/playground.jpg",
+    bookletPage: 8,
+    ageTags: ["1-2.5"],
   },
   {
     id: "mini-marbel",
@@ -113,6 +119,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp750.000 / bln",
     sppFeeEn: "Rp750,000 / mo",
     accent: "olive",
+    coverImage: "/images/mlc/classroom.jpg",
+    bookletPage: 9,
+    ageTags: ["2.5-4"],
   },
   {
     id: "marbel-play-school",
@@ -149,6 +158,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp850.000 / bln",
     sppFeeEn: "Rp850,000 / mo",
     accent: "caramel",
+    coverImage: "/images/mlc/mini-library.jpg",
+    bookletPage: 10,
+    ageTags: ["4-6"],
   },
   {
     id: "marbel-ready-class",
@@ -185,6 +197,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp950.000 / bln",
     sppFeeEn: "Rp950,000 / mo",
     accent: "olive",
+    coverImage: "/images/mlc/locker-room.jpg",
+    bookletPage: 11,
+    ageTags: ["4-6"],
   },
   {
     id: "fun-calistung",
@@ -212,6 +227,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp400.000 / bln",
     sppFeeEn: "Rp400,000 / mo",
     accent: "coral",
+    coverImage: "/images/mlc/classroom.jpg",
+    bookletPage: 13,
+    ageTags: ["4-6"],
   },
   {
     id: "marbel-quranic",
@@ -239,6 +257,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp400.000 / bln",
     sppFeeEn: "Rp400,000 / mo",
     accent: "olive",
+    coverImage: "/images/mlc/praying-room.jpg",
+    bookletPage: 14,
+    ageTags: ["4-6", "7-9"],
   },
   {
     id: "marbel-english",
@@ -266,6 +287,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp400.000 / bln",
     sppFeeEn: "Rp400,000 / mo",
     accent: "caramel",
+    coverImage: "/images/mlc/mini-library.jpg",
+    bookletPage: 15,
+    ageTags: ["4-6", "7-9"],
   },
   {
     id: "marbel-art-craft",
@@ -293,6 +317,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Rp400.000 / bln",
     sppFeeEn: "Rp400,000 / mo",
     accent: "coral",
+    coverImage: "/images/mlc/playground.jpg",
+    bookletPage: 16,
+    ageTags: ["4-6"],
   },
   {
     id: "popup-class",
@@ -319,6 +346,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Mulai Rp75.000",
     sppFeeEn: "From Rp75,000",
     accent: "caramel",
+    coverImage: "/images/mlc/playground.jpg",
+    bookletPage: 18,
+    ageTags: ["1-2.5", "2.5-4", "4-6", "7-9"],
   },
   {
     id: "family-series",
@@ -345,6 +375,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Sesuai Sesi",
     sppFeeEn: "Per Session",
     accent: "olive",
+    coverImage: "/images/mlc/receptionist.jpg",
+    bookletPage: 19,
+    ageTags: ["parents"],
   },
   {
     id: "psychological-services",
@@ -371,6 +404,9 @@ export const MLC_PROGRAMS: ProgramItem[] = [
     sppFeeId: "Konsultasi WA",
     sppFeeEn: "WhatsApp Inquiry",
     accent: "coral",
+    coverImage: "/images/mlc/psychologist-room.jpg",
+    bookletPage: 20,
+    ageTags: ["1-2.5", "2.5-4", "4-6", "7-9", "parents"],
   },
 ];
 

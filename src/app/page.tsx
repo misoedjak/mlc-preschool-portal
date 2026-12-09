@@ -8,13 +8,16 @@ import {
   BookOpen,
   Calendar,
   Camera,
+  Clock,
   Mail,
   MapPin,
   MessageCircle,
   Star,
+  Users,
 } from "lucide-react";
 import { BrandHeader } from "@/components/BrandHeader";
 import { DoodleStar, PaperDaisy } from "@/components/MlcDecor";
+import { ProgramDetailModal } from "@/components/ProgramDetailModal";
 import { useLanguage } from "@/lib/i18n";
 import { assetPath } from "@/lib/assetPath";
 import {
@@ -22,6 +25,7 @@ import {
   MLC_FUNZONES,
   MLC_OFFICIAL_LINKS,
   MLC_PROGRAMS,
+  ProgramItem,
 } from "@/lib/programs";
 
 const WELLBEING_PILLARS = [
@@ -37,8 +41,15 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<"regular" | "afterschool" | "beyond">(
     "regular"
   );
+  const [ageFilter, setAgeFilter] = useState<string>("all");
+  const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(null);
 
-  const filteredPrograms = MLC_PROGRAMS.filter((p) => p.category === activeTab);
+  const filteredPrograms = MLC_PROGRAMS.filter((p) => {
+    if (ageFilter !== "all") {
+      return p.ageTags.includes(ageFilter);
+    }
+    return p.category === activeTab;
+  });
 
   return (
     <div className="min-h-screen bg-paper text-espresso">
@@ -282,7 +293,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* PROGRAMS & TUITION — Compact, tidy cards with prominent 3-category switcher */}
+        {/* PROGRAMS & TUITION — Photo-first progressive-disclosure cards + Interactive Age Picker */}
         <section
           id="programs"
           className="border-t border-border-warm/70 bg-cream py-12 md:py-16"
@@ -295,13 +306,13 @@ export default function HomePage() {
               </h2>
               <p className="mt-2 text-sm text-ink-soft sm:text-base">
                 {t(
-                  "Pilih kategori program di bawah untuk melihat jadwal dan biaya resmi MLC's 101.",
-                  "Choose a program category below to explore official schedules and tuition."
+                  "Ketuk kartu program untuk melihat poster resmi booklet, jadwal lengkap, dan tombol Trial.",
+                  "Tap any program card to view its official booklet page, full schedule, and trial booking."
                 )}
               </p>
             </div>
 
-            {/* Prominent, Compact 3-Category Switcher */}
+            {/* Prominent 3-Category Switcher */}
             <div className="mx-auto mt-7 grid max-w-3xl grid-cols-1 gap-2.5 sm:grid-cols-3">
               {(
                 [
@@ -334,12 +345,15 @@ export default function HomePage() {
                   },
                 ] as const
               ).map((tab) => {
-                const isActive = activeTab === tab.key;
+                const isActive = ageFilter === "all" && activeTab === tab.key;
                 return (
                   <button
                     key={tab.key}
                     type="button"
-                    onClick={() => setActiveTab(tab.key)}
+                    onClick={() => {
+                      setAgeFilter("all");
+                      setActiveTab(tab.key);
+                    }}
                     className={`rounded-2xl px-4 py-3 text-left transition-colors ${
                       isActive
                         ? tab.activeClass
@@ -365,9 +379,38 @@ export default function HomePage() {
               })}
             </div>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {/* Interactive Age Picker */}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs font-semibold text-ink-soft">
+                {t("Atau pilih usia anak:", "Or filter by child's age:")}
+              </span>
+              {[
+                { key: "all", id: "Semua", en: "All" },
+                { key: "1-2.5", id: "1–2,5 Thn", en: "1–2.5 Yrs" },
+                { key: "2.5-4", id: "2,5–4 Thn", en: "2.5–4 Yrs" },
+                { key: "4-6", id: "4–6 Thn", en: "4–6 Yrs" },
+                { key: "7-9", id: "7–9 Thn", en: "7–9 Yrs" },
+                { key: "parents", id: "Orang Tua", en: "Parents" },
+              ].map((age) => (
+                <button
+                  key={age.key}
+                  type="button"
+                  onClick={() => setAgeFilter(age.key)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    ageFilter === age.key
+                      ? "bg-espresso text-paper"
+                      : "bg-paper text-ink-soft hover:text-espresso"
+                  }`}
+                >
+                  {lang === "id" ? age.id : age.en}
+                </button>
+              ))}
+            </div>
+
+            {/* Glanceable Photo-First Cards (~10 words each, 1-tap detail modal) */}
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {filteredPrograms.map((prog) => {
-                const accentBar =
+                const accentBg =
                   prog.accent === "olive"
                     ? "bg-olive"
                     : prog.accent === "caramel"
@@ -379,128 +422,72 @@ export default function HomePage() {
                     : prog.accent === "caramel"
                     ? "text-caramel"
                     : "text-coral";
-                const accentPill =
-                  prog.accent === "olive"
-                    ? "bg-olive-soft text-olive"
-                    : prog.accent === "caramel"
-                    ? "bg-caramel-soft text-caramel"
-                    : "bg-coral-soft text-coral";
 
                 return (
-                  <article
+                  <button
                     key={prog.id}
-                    className="flex flex-col justify-between overflow-hidden rounded-2xl bg-paper"
+                    type="button"
+                    onClick={() => setSelectedProgram(prog)}
+                    className="group flex flex-col overflow-hidden rounded-3xl bg-paper text-left shadow-xs transition-transform duration-200 hover:-translate-y-1"
                   >
-                    <div className={`h-1.5 w-full ${accentBar}`} />
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-butter">
+                      <Image
+                        src={assetPath(prog.coverImage)}
+                        alt={prog.name}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      />
+                      <span
+                        className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold text-paper shadow-sm ${accentBg}`}
+                      >
+                        {lang === "id" ? prog.ageId : prog.ageEn}
+                      </span>
+                    </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                    <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3
-                            className={`font-display text-xl font-bold sm:text-2xl ${accentText}`}
-                          >
-                            {prog.name}
-                          </h3>
-                          <span
-                            className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${accentPill}`}
-                          >
-                            {lang === "id" ? prog.ageId : prog.ageEn}
+                        <h3
+                          className={`font-display text-xl font-bold ${accentText}`}
+                        >
+                          {prog.name}
+                        </h3>
+
+                        <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-ink-soft">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-espresso">
+                            <Calendar className="h-3 w-3 text-coral" />
+                            {(lang === "id" ? prog.frequencyId : prog.frequencyEn)
+                              .split("(")[0]
+                              .trim()}
                           </span>
-                        </div>
-
-                        <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
-                          {lang === "id" ? prog.summaryId : prog.summaryEn}
-                        </p>
-
-                        <div className="mt-4 space-y-3 rounded-xl bg-cream/80 p-4">
-                          <div className="grid grid-cols-3 gap-2.5 text-center">
-                            <div className="rounded-lg bg-paper px-2.5 py-2.5">
-                              <span className={`block text-xs font-bold ${accentText}`}>
-                                {t("Frekuensi", "Frequency")}
-                              </span>
-                              <span className="mt-1 block text-sm font-bold text-espresso">
-                                {(lang === "id" ? prog.frequencyId : prog.frequencyEn).split("(")[0].trim()}
-                              </span>
-                            </div>
-                            <div className="rounded-lg bg-paper px-2.5 py-2.5">
-                              <span className={`block text-xs font-bold ${accentText}`}>
-                                {t("Kapasitas", "Class Size")}
-                              </span>
-                              <span className="mt-1 block text-sm font-bold text-espresso">
-                                {(lang === "id" ? prog.classSizeId : prog.classSizeEn)
-                                  .replace("/Kelas", "")
-                                  .replace("/Class", "")}
-                              </span>
-                            </div>
-                            <div className="rounded-lg bg-paper px-2.5 py-2.5">
-                              <span className={`block text-xs font-bold ${accentText}`}>
-                                {t("Durasi", "Duration")}
-                              </span>
-                              <span className="mt-1 block text-sm font-bold text-espresso">
-                                {(lang === "id" ? prog.durationId : prog.durationEn)
-                                  .replace("/Sesi", "")
-                                  .replace("/Session", "")}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="space-y-2 border-t border-border-warm/70 pt-3 text-xs">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className={`font-bold ${accentText}`}>
-                                {t("Hari:", "Days:")}
-                              </span>
-                              {(lang === "id" ? prog.scheduleId : prog.scheduleEn)
-                                .split("·")
-                                .map((day) => (
-                                  <span
-                                    key={day}
-                                    className="rounded-full bg-paper px-3 py-1 font-medium text-espresso"
-                                  >
-                                    {day.trim()}
-                                  </span>
-                                ))}
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className={`font-bold ${accentText}`}>
-                                {t("Jam:", "Times:")}
-                              </span>
-                              {(lang === "id" ? prog.sessionsId : prog.sessionsEn)
-                                .split("·")
-                                .map((slot) => (
-                                  <span
-                                    key={slot}
-                                    className={`rounded-full px-3 py-1 font-semibold ${accentPill}`}
-                                  >
-                                    {slot.trim()}
-                                  </span>
-                                ))}
-                            </div>
-                          </div>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-espresso">
+                            <Users className="h-3 w-3 text-olive" />
+                            {(lang === "id" ? prog.classSizeId : prog.classSizeEn)
+                              .replace("/Kelas", "")
+                              .replace("/Class", "")}
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-espresso">
+                            <Clock className="h-3 w-3 text-caramel" />
+                            {(lang === "id" ? prog.durationId : prog.durationEn)
+                              .replace("/Sesi", "")
+                              .replace("/Session", "")}
+                          </span>
                         </div>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-warm/70 pt-4">
-                        <div>
-                          <span className="font-display text-lg font-bold text-espresso">
-                            {lang === "id" ? prog.sppFeeId : prog.sppFeeEn}
-                          </span>
-                          {prog.registrationFee ? (
-                            <span className="ml-2 text-xs font-medium text-caramel">
-                              ({t("Daftar", "Reg.")} {prog.registrationFee})
-                            </span>
-                          ) : null}
-                        </div>
-                        <Link
-                          href={`/trial?program=${encodeURIComponent(prog.name)}`}
-                          className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-bold text-paper transition-opacity hover:opacity-90 ${accentBar}`}
+                      <div className="mt-5 flex items-center justify-between border-t border-border-warm/70 pt-3.5">
+                        <span className="font-display text-base font-bold text-espresso">
+                          {lang === "id" ? prog.sppFeeId : prog.sppFeeEn}
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1 text-xs font-bold ${accentText}`}
                         >
-                          <span>{t("Daftar Trial", "Book Trial")}</span>
+                          <span>{t("Detail", "Details")}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
+                        </span>
                       </div>
                     </div>
-                  </article>
+                  </button>
                 );
               })}
             </div>
@@ -670,6 +657,11 @@ export default function HomePage() {
           <p>Learning with Care, Growing with Character · Kota Bekasi</p>
         </div>
       </footer>
+
+      <ProgramDetailModal
+        program={selectedProgram}
+        onClose={() => setSelectedProgram(null)}
+      />
     </div>
   );
 }
